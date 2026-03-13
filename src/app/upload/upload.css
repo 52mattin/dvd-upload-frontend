@@ -1,0 +1,28 @@
+/* 整頁左右排列 */
+.page-container{
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+
+  width: 900px;      /* 整體寬度 */
+  margin: 50px auto; /* 水平置中 */
+}
+
+/* 左側：上傳區 */
+.upload-container{
+  width:400px;
+  text-align:center;
+  border:1px solid #ddd;
+  padding:20px;
+  border-radius:10px;
+}
+
+/* 右側：歷史紀錄 */
+.history-container{
+  flex:1;
+}
+
+.upload-container button {
+  margin-right: 10px;
+  padding: 8px 16px;
+}

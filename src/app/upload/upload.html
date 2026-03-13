@@ -1,0 +1,65 @@
+<div class="page-container">
+
+  <!-- 選檔案 -->
+  <div class="upload-container">
+    <h2>DVD 檔案上傳</h2>
+
+    <!-- 使用者選的檔案存到變數 -->
+    <input type="file" (change)="onFileSelected($event)" />
+    <br /><br />
+
+    <!-- 上傳按鈕 -->
+    <!-- 【新增】加上 [disabled]="isLoading" ，避免處理中重複點擊 -->
+    <button (click)="onUpload()" [disabled]="isLoading">上傳</button>
+
+    <!-- 【新增】PDF 預覽按鈕 -->
+    <button (click)="previewPdf()" [disabled]="isLoading">
+      預覽 歷史上傳紀錄 PDF報表
+    </button>
+
+    <!-- 【新增】處理中提示 -->
+    <p *ngIf="isLoading">處理中...</p>
+
+    <p>{{ message }}</p>
+  </div>
+
+  <!-- 右側：歷史紀錄 -->
+  <div class="history-container">
+    <h2>歷史上傳紀錄</h2>
+
+    <table border="1">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>標題</th>
+          <th>年份</th>
+          <th>類型</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let dvd of dvds">
+          <td>{{ dvd.id }}</td>
+          <td>{{ dvd.title }}</td>
+          <td>{{ dvd.year }}</td>
+          <td>{{ dvd.genre }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top:20px">
+      <button (click)="previousPage()" [disabled]="currentPage === 0">
+        上一頁
+      </button>
+
+      <span>
+        第 {{ currentPage + 1 }} 頁 / 共 {{ totalPages }} 頁
+      </span>
+
+      <button (click)="nextPage()" [disabled]="currentPage >= totalPages - 1">
+        下一頁
+      </button>
+    </div>
+  </div>
+
+</div>
